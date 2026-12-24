@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff5fa">
+<title>Femdot Sock Studio — твоя чулочная лаборатория</title>
+<meta name="description" content="Милая интерактивная примерочная: придумай дизайн чулков, настрой высоту и проверь мерки.">
+<style>
+:root{--ink:#392d47;--muted:#75667c;--line:#eaddf0;--pink:#c14b85;--accent:#a351af;--lav:#f0e7fb;--paper:#fffafd;--card:#fff;--rad:24px;--shadow:0 18px 50px #6339690c,0 2px 8px #63396907;--font:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);color:var(--ink);font-size:16px;background:radial-gradient(ellipse at 10% 0%,#fbe2f0 0,transparent 36%),radial-gradient(ellipse at 88% 18%,#e7defb 0,transparent 40%),#fff8fc;min-height:100vh}button,input,a{font:inherit}button{cursor:pointer;color:inherit}button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a55bc2;outline-offset:3px}button{border:0;background:none}a{color:#853e92;text-decoration-thickness:1px;text-underline-offset:3px}button:active{transform:scale(.97)}button{transition:transform .18s ease,background .2s,border-color .2s,box-shadow .2s}.shell{max-width:1240px;padding:26px 28px 32px;margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;display:grid;place-items:center;background:linear-gradient(150deg,#ffc3dc,#e1cbfa);border:1px solid #fff8;border-radius:15px;box-shadow:0 4px 14px #a55bc221}.logo svg{width:30px;height:30px}.wordmark{font-size:20px;font-weight:850;letter-spacing:-.65px;line-height:1.2}.subbrand{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.1px}.top-actions{display:flex;gap:8px;align-items:center}.btn{height:43px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;border:1px solid var(--line);border-radius:14px;background:#fff9;font-size:14px;font-weight:700;white-space:nowrap}.btn:hover{background:#fff}.btn svg{width:19px;height:19px}.primary{background:#9748a7;color:#fff;border-color:#9748a7;box-shadow:0 5px 12px #9748a726}.primary:hover{background:#873998}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}.hero h1{font-weight:900;line-height:1.06;font-size:clamp(30px,4.5vw,45px);letter-spacing:-1.6px;margin:0 0 8px}.hero p{margin:0;color:var(--muted);line-height:1.6}.tag{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;white-space:nowrap;color:#76558c;background:#fff8;border:1px solid #fff;border-radius:99px;padding:9px 12px}.tag-dot{height:8px;width:8px;border-radius:50%;background:#bd80cd}
+.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(350px,.95fr);gap:18px;align-items:start}.preview,.panel{min-width:0;border:1px solid #fff;box-shadow:var(--shadow);border-radius:var(--rad);overflow:hidden;background:#fffdfd}.preview{background:linear-gradient(151deg,#fffafc,#f9f0fb 55%,#f0e7fb);position:sticky;top:16px}.preview-head{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 0;gap:10px}.preview-head h2{font-size:17px;margin:0;font-weight:850}.preview-head p{font-size:13px;color:var(--muted);margin:3px 0 0}.tiny-toggle{display:flex;align-items:center;gap:8px;border-radius:99px;background:#fff9;border:1px solid #e7d7eb;padding:8px 10px;font-weight:700;font-size:13px;white-space:nowrap}.tiny-toggle svg{width:18px;height:18px}.tiny-toggle[aria-pressed="true"]{background:#e6d2f5;border-color:#ceb0e7;color:#723880}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(410px,61vw,615px);overflow:hidden;isolation:isolate}.stage::before{content:"";position:absolute;z-index:-2;inset:9% 12% 11%;background:radial-gradient(ellipse,#fff 0%,#fff8 43%,#fff0 75%);opacity:.95}.stage::after{content:"";position:absolute;z-index:-3;inset:0;opacity:.38;background-image:radial-gradient(#c9a3db 0.8px,transparent .8px);background-size:21px 21px;mask-image:radial-gradient(ellipse,transparent 30%,#000 80%);pointer-events:none}.avatar{width:100%;height:100%;display:block;overflow:visible;max-width:100%}.cuff-hit{cursor:ns-resize;touch-action:none;outline:0}.cuff-hit:focus-visible{stroke:#954bab;stroke-width:3;stroke-dasharray:7 4}.cuff-hit:hover{stroke:#c269b6;stroke-dasharray:6 5;stroke-width:2}.measure-lines{opacity:0;visibility:hidden;transition:opacity .22s;pointer-events:none}.measure-lines.visible{opacity:1;visibility:visible}.drag-flag{cursor:ns-resize;pointer-events:none}.stage-label{position:relative;padding:0 17px 12px;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px;color:#755884;font-size:12px;line-height:1.2;font-weight:650}.stage-label svg{width:17px;height:17px;flex:none}.preview-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px 19px;background:#ffffff70;border-top:1px solid #fff}.preview-foot .look{display:flex;gap:10px;min-width:0;align-items:center}.mini-swatch{width:36px;height:36px;flex:none;border-radius:12px;border:1px solid #d4b6df;box-shadow:inset 0 0 0 1px #fff9}.look-name{font-weight:850;font-size:14px;line-height:1.25}.look-caption{font-size:12px;color:var(--muted);margin-top:4px}.length-badge{flex:none;border-radius:99px;padding:8px 11px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:14px}
+.panel{background:#fffefd}.tabs{display:flex;gap:4px;margin:14px;padding:4px;background:#f7f0fa;border:1px solid #efe6f3;border-radius:17px}.tab{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;height:43px;border-radius:13px;font-weight:800;font-size:15px;color:#877590;white-space:nowrap}.tab svg{width:18px;height:18px}.tab[aria-selected=true]{color:#713b82;background:#fff;box-shadow:0 2px 6px #62397314}.pane{padding:3px 21px 22px}.pane[hidden]{display:none!important}.section{padding:16px 0;border-bottom:1px solid #f0e7f0}.section:first-child{padding-top:5px}.section:last-child{border-bottom:0;padding-bottom:0}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px}.section-head h3{font-size:16px;margin:0;font-weight:850}.section-head small{font-size:13px;color:var(--muted)}.section-desc{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.preset{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:8px;min-width:0;align-items:flex-start;justify-content:flex-start;text-align:left}.preset:hover,.pattern:hover,.length-choice:hover{border-color:#ba8cca}.preset[aria-pressed=true],.pattern[aria-pressed=true],.length-choice[aria-pressed=true]{border-color:#aa69bd;box-shadow:0 0 0 1px #aa69bd;background:#fff9ff}.preset-thumb{width:100%;height:47px;border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid #00000008}.preset-thumb svg{width:36px;height:40px;filter:drop-shadow(0 2px 1px #0002)}.preset span:last-child{font-size:12px;font-weight:750;line-height:1.2;white-space:normal;min-height:15px}.inline-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.length-choice{min-height:43px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:750;font-size:13px;padding:7px 5px}.range-row{display:flex;gap:13px;align-items:center;margin:4px 0 0}.range-row output{display:grid;place-items:center;min-width:74px;font-weight:850;font-variant-numeric:tabular-nums;color:#754488;background:#f3e7fb;border-radius:10px;padding:8px 9px;font-size:14px}input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:44px;border-radius:30px;background:linear-gradient(to right,#ac6bc8 0 var(--fill,50%),#eadcf2 var(--fill,50%) 100%) center / 100% 9px no-repeat;cursor:pointer;margin:0}input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:100%;border:3px solid #fff;box-shadow:0 1px 7px #80529165;background:#ae68c4}input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 7px #80529165;background:#ae68c4}.range-labels{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:12px;color:var(--muted)}.color-rows{display:grid;grid-template-columns:1fr;gap:13px}.color-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.color-title{font-size:13px;font-weight:750;min-width:60px}.palette{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}.swatch{height:29px;width:29px;border-radius:50%;border:1px solid #6c477529;box-shadow:inset 0 0 0 1px #fff7;position:relative;transition:transform .15s}.swatch[aria-pressed=true]{outline:2px solid #9255b3;outline-offset:2px;transform:scale(.94)}.color-picker{width:32px;height:32px;overflow:hidden;padding:0;position:relative;display:grid;place-items:center;border-radius:99px;background:conic-gradient(#ffadcf,#d9bef8,#a0d8ff,#d8efbd,#fed4a7,#ffadcf);border:1px solid #a58ab34d}.color-picker svg{width:15px;height:15px;color:#60336f;pointer-events:none}.color-picker input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}.pattern-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.pattern{border:1px solid var(--line);border-radius:12px;padding:7px 6px;background:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-width:0;min-height:65px;white-space:nowrap}.pat-chip{width:100%;max-width:53px;height:25px;border:1px solid #e6dbe9;border-radius:7px;background:#eedaf0}.pat-top{background:linear-gradient(#bb89d3 0 15%,#f4dfef 15% 28%,#bb89d3 28% 45%,#f4dfef 45%)}.pat-stripe{background:repeating-linear-gradient(#bb89d3 0 6px,#f4dfef 6px 12px)}.pat-star{background-color:#f1dff1;background-image:radial-gradient(circle,#b185cb 2px,transparent 2.8px);background-size:10px 10px}.pattern-detail{margin-top:12px;display:flex;align-items:center;gap:13px}.pattern-detail[hidden]{display:none!important}.pattern-detail label{font-size:13px;line-height:1.3;min-width:90px}.pattern-detail output{font-size:13px;font-weight:850;min-width:20px;text-align:right}
+.fit-box{background:#f9f2fc;border:1px solid #ead9f1;border-radius:17px;padding:14px;margin-top:15px}.fit-box h3{font-size:15px;margin:0 0 6px}.fit-box p{font-size:13px;margin:0;color:var(--muted);line-height:1.55}.fit-box a{font-weight:750}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-weight:700;font-size:13px;color:#725d79;line-height:1.35}.number-wrap{position:relative;display:flex;align-items:center;min-width:0}.number-wrap input{width:100%;height:46px;border:1px solid #e7d8ed;border-radius:12px;background:#fff;color:var(--ink);padding:8px 38px 8px 11px;font-size:15px;outline-offset:2px;font-weight:800;font-variant-numeric:tabular-nums}.number-wrap input:focus{border-color:#a55ac1}.unit{position:absolute;right:12px;color:#826d88;font-size:12px;pointer-events:none}.fit-status{display:flex;gap:10px;align-items:flex-start;padding:13px 12px;border-radius:14px;margin-top:13px;background:#eef4ee;color:#476d4b;border:1px solid #d4e6d6;line-height:1.5}.fit-status.warn{background:#fff4ea;border-color:#efdbc7;color:#945b34}.fit-icon{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#fff9;font-size:15px;font-weight:900}.fit-status strong{display:block;font-size:14px}.fit-status p{font-size:12px;margin:1px 0 0;color:inherit}.fit-list{display:grid;gap:7px;margin-top:12px}.fit-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;align-items:center;padding:8px 10px;background:#fff;border:1px solid #f0e6f2;border-radius:10px}.fit-row span:last-child{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.fit-row.bad span:last-child{color:#a54a45}.caption{font-size:12px;color:#89758c;line-height:1.5;margin:10px 0 0}/* The colored disc is visual; every palette control keeps a 44px target. */
+.palette{display:grid;grid-template-columns:repeat(8,44px);gap:0;align-items:center}
+.swatch{height:44px;width:44px;background:transparent!important;border:0;box-shadow:none;transform:none!important}
+.swatch::before{content:"";position:absolute;inset:7px;background:var(--swatch-color);border:1px solid #6c477529;border-radius:50%;box-shadow:inset 0 0 0 1px #fff7}
+.swatch[aria-pressed=true]{outline:0}
+.swatch:focus-visible::before,.swatch[aria-pressed=true]::before{outline:2px solid #9255b3;outline-offset:2px}
+.color-picker{height:44px;width:44px;background:none;border:0}
+.color-picker::before{content:"";position:absolute;inset:7px;border-radius:50%;background:conic-gradient(#ffadcf,#d9bef8,#a0d8ff,#d8efbd,#fed4a7,#ffadcf);border:1px solid #a58ab34d}
+.color-picker svg{z-index:1}.color-picker input{z-index:2}
+.range-labels{margin-top:0}
+.jump-preview{display:none}
+@media(min-width:721px) and (max-width:1050px){.palette{grid-template-columns:repeat(4,44px)}}
+@media(max-width:720px){.palette{grid-template-columns:repeat(4,44px)}.jump-preview{position:relative;display:flex;margin:0 14px 9px;width:calc(100% - 28px);background:#fcf5ff;border:1px solid #e7d4ee;border-radius:15px;align-items:center;gap:9px;min-height:50px;padding:7px 12px;color:#734284;font-size:13px;font-weight:800;text-align:left}.jump-preview .mini-swatch{width:28px;height:28px;border-radius:9px}.jump-preview small{display:block;color:#836893;font-size:11px;font-weight:700}}
+.footer{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-top:18px;color:#8a758f;font-size:12px;line-height:1.4}.footer .source{flex:1;text-align:right}.toast{position:fixed;z-index:20;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:transform .22s,opacity .22s;background:#4f3a5a;color:#fff;font-size:14px;border-radius:14px;padding:12px 20px;box-shadow:0 5px 22px #4d2b6655;text-align:center;max-width:calc(100% - 28px)}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:880px){.shell{padding:20px 18px 28px}.workspace{grid-template-columns:minmax(0,1fr) minmax(330px,.95fr);gap:12px}.stage{height:490px}.preview-head{padding:18px 15px 0}.pane{padding-left:15px;padding-right:15px}.swatch{height:25px;width:25px}.palette{gap:5px}.color-title{min-width:55px}.preset-grid{gap:7px}}
+@media(max-width:720px){.shell{padding:17px 14px 24px}.mast{margin-bottom:22px}.wordmark{font-size:18px}.subbrand{font-size:12px}.logo{width:39px;height:39px;border-radius:13px}.top-actions{gap:6px}.btn{height:40px;padding:0 11px;font-size:13px}.btn span{display:none}.top-actions .primary span{display:inline}.hero{display:block;margin-bottom:18px}.hero h1{font-size:32px;letter-spacing:-1px}.hero p{font-size:14px}.tag{display:none}.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}.preview{position:relative;top:auto}.preview-head{padding:17px 15px 0}.preview-head h2{font-size:16px}.preview-head p{font-size:12px}.stage{height:clamp(350px,111vw,480px)}.preview-foot{padding:12px 14px}.panel{border-radius:22px}.pane{padding:4px 16px 20px}.tabs{margin:12px}.footer{align-items:flex-start;flex-direction:column;gap:5px;margin-top:14px}.footer .source{text-align:left}.palette{gap:6px}.swatch{width:28px;height:28px}.preset-thumb{height:44px}}
+@media(max-width:365px){.shell{padding-left:10px;padding-right:10px}.top-actions .primary span{display:none}.pane{padding:3px 12px 18px}.tabs{margin:9px}.color-row{align-items:flex-start;flex-direction:column;gap:7px}.palette{justify-content:flex-start}.pattern{font-size:11px;gap:5px}.stage{height:350px}.stage-label{font-size:11px}.tiny-toggle{font-size:12px;padding:7px 9px}.preview-head{padding:15px 12px 0}.hero h1{font-size:29px}}
+@media(max-width:880px){.swatch,.color-picker{height:44px;width:44px}.palette{gap:0}}
+@media(max-width:365px){.color-row{flex-direction:row;align-items:center}.palette{justify-content:end}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="mast">
+<div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M11 4h12v20c0 4-4 5-8 5h-6c-4 0-5-3-2-5l4-3Z" fill="#fff" stroke="#9b55b3" stroke-width="1.7" stroke-linejoin="round"/><path d="M11 8h12M11 12h12" stroke="#d58dbb" stroke-width="2.4"/><path d="m25 7 2 4 4 1-4 2-2 4-1-4-4-2 4-1Z" fill="#a45ab5"/></svg></div><div><div class="wordmark">Femdot Sock Studio</div><div class="subbrand">Твоя чулочная лаборатория</div></div></div>
+<div class="top-actions"><button class="btn" id="reset" title="Сбросить" aria-label="Сбросить настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg><span>Сбросить</span></button><button class="btn primary" id="save" aria-label="Сохранить образ PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span>Сохранить</span></button></div>
+</header>
+<div class="hero"><div><h1>Чулки твоей мечты<span style="color:#ce88c3">.</span></h1><p>Создай свой образ, примерь его и проверь посадку по меркам.</p></div><div class="tag"><span class="tag-dot"></span> Твой образ · твои правила</div></div>
+<div class="workspace">
+<section class="preview" aria-label="Интерактивная примерка">
+<div class="preview-head"><div><h2>Виртуальная примерка</h2><p>Меняй образ в реальном времени</p></div><button id="measureToggle" class="tiny-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 7h14v10H5zM8 7v5m4-5v3m4-3v5"/></svg>Мерки</button></div>
+<div class="stage">
+<svg id="avatar" class="avatar" viewBox="0 0 480 620" role="img" aria-label="Стилизованный взрослый персонаж в худи и шортах с чулками">
+<defs>
+<linearGradient id="skin" x1="0" x2="1"><stop stop-color="#f4c8ba"/><stop offset=".55" stop-color="#ffe2ce"/><stop offset="1" stop-color="#dca8a9"/></linearGradient>
+<linearGradient id="hoodie" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f4e9ff"/><stop offset=".5" stop-color="#dbb9ef"/><stop offset="1" stop-color="#b991d6"/></linearGradient>
+<linearGradient id="shorts" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6e667f"/><stop offset="1" stop-color="#494759"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#8b758d"/><stop offset="1" stop-color="#55465e"/></linearGradient>
+<linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffcff"/><stop offset="1" stop-color="#ded1ea"/></linearGradient>
+<linearGradient id="fabricShade"><stop stop-color="#251b45" stop-opacity=".10"/><stop offset=".27" stop-color="#fff" stop-opacity=".20"/><stop offset=".54" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#251b45" stop-opacity=".17"/></linearGradient>
+<pattern id="fabricKnit" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v6M3 0v6" stroke="#fff" stroke-opacity=".12" stroke-width=".6"/></pattern>
+<pattern id="sockPattern" width="80" height="22" patternUnits="userSpaceOnUse"><rect id="stripeBand" y="0" width="80" height="10" fill="#f4e7fc"/></pattern>
+<pattern id="starPattern" width="32" height="35" patternUnits="userSpaceOnUse"><path id="starColor1" d="m10 5 1.6 4.1 4.4.3-3.4 2.8 1.1 4.3-3.7-2.5-3.8 2.5 1.2-4.3-3.4-2.8 4.4-.3Z" fill="#f4e7fc"/><circle id="starColor2" cx="26" cy="26" r="1.9" fill="#f4e7fc"/></pattern>
+<path id="legShape" d="M183 317 C179 343 184 369 190 397 C196 426 192 457 195 482 C197 504 194 527 188 543 L181 552 Q176 560 184 567 L222 567 Q230 565 228 556 Q225 548 222 540 C221 520 223 501 226 480 C229 447 232 430 229 404 C228 372 229 342 233 315Z"/>
+<clipPath id="legsClip"><use href="#legShape"/><use href="#legShape" transform="translate(480 0) scale(-1 1)"/></clipPath>
+<clipPath id="sockTopClip"><rect id="sockTopRect" x="165" y="354" width="150" height="225"/></clipPath>
+<filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+<marker id="arr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M7 1 1 4l6 3" fill="none" stroke="#a351af" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<ellipse cx="240" cy="586" rx="116" ry="13" fill="#b28cc9" opacity=".18" filter="url(#softShadow)"/>
+<circle cx="240" cy="301" r="176" fill="none" stroke="#fff" stroke-width="2" opacity=".65"/>
+<circle cx="240" cy="301" r="196" fill="none" stroke="#e7cceb" stroke-dasharray="2 9" opacity=".62"/>
+<!-- Decorative fashion studio elements -->
+<g fill="#fff" stroke="#d6b5e3" stroke-width="1.5" opacity=".9"><circle cx="86" cy="113" r="5"/><circle cx="365" cy="178" r="4"/><circle cx="111" cy="460" r="3"/><path d="M366 91q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10Z"/></g>
+<g id="character">
+<!-- Legs and position-dependent textiles -->
+<g stroke="#ad8693" stroke-width="1.7" stroke-linejoin="round"><use href="#legShape" fill="url(#skin)"/><use href="#legShape" transform="translate(480 0) scale(-1 1)" fill="url(#skin)"/></g>
+<g clip-path="url(#legsClip)">
+  <g clip-path="url(#sockTopClip)">
+    <rect id="sockBase" x="166" y="312" width="150" height="270" fill="#bf8cda"/>
+    <rect id="sockStripes" x="166" y="312" width="150" height="270" fill="url(#sockPattern)" display="none"/>
+    <rect id="sockStars" x="166" y="312" width="150" height="270" fill="url(#starPattern)" display="none"/>
+    <rect id="topBand1" x="166" y="367" width="150" height="12" fill="#f4e7fc"/>
+    <rect id="topBand2" x="166" y="389" width="150" height="12" fill="#f4e7fc"/>
+    <rect id="cuffBand" x="166" y="354" width="150" height="12" fill="#bf8cda"/>
+    <rect x="166" y="312" width="150" height="270" fill="url(#fabricKnit)"/>
+    <rect x="166" y="312" width="150" height="270" fill="url(#fabricShade)"/>
+    <path id="cuffSeam" d="M178 354h124" stroke="#5d4470" stroke-opacity=".35" stroke-width="1.4" fill="none"/>
+  </g>
+</g>
+<!-- Shoes -->
+<g transform="translate(0 0)"><path d="M190 542q16 7 30-1l5 10 5 10q2 6-3 12-6 5-38 5h-14q-12-1-12-8 0-9 11-15Z" fill="url(#shoe)" stroke="#9c8ba7" stroke-width="1.8"/><path d="M163 569q25 3 65-2l1 5q-3 7-40 7h-14q-11-1-12-6Z" fill="#fff" stroke="#ac9ab3" stroke-width="1.5"/><path d="m179 555 25 4m-20-8 24 5" stroke="#a897b2" stroke-width="2" stroke-linecap="round"/><path d="M174 555h4m-9 8h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(480 0) scale(-1 1)"><path d="M190 542q16 7 30-1l5 10 5 10q2 6-3 12-6 5-38 5h-14q-12-1-12-8 0-9 11-15Z" fill="url(#shoe)" stroke="#9c8ba7" stroke-width="1.8"/><path d="M163 569q25 3 65-2l1 5q-3 7-40 7h-14q-11-1-12-6Z" fill="#fff" stroke="#ac9ab3" stroke-width="1.5"/><path d="m179 555 25 4m-20-8 24 5" stroke="#a897b2" stroke-width="2" stroke-linecap="round"/><path d="M174 555h4m-9 8h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+<!-- Tailored shorts above the socks -->
+<path d="M176 267 Q241 284 304 267 L311 330 Q284 339 248 329L240 307L232 329Q195 338 169 330Z" fill="url(#shorts)" stroke="#51465c" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M176 320q29 8 58 1m12 0q31 7 62-1M240 284v23" stroke="#a69ab2" stroke-opacity=".55" fill="none" stroke-width="1.7"/><path d="m182 287 17 11m99-11-17 11" fill="none" stroke="#a69ab2" stroke-width="2" stroke-linecap="round"/>
+<!-- Arms in oversized hoodie; hands in pockets -->
+<path d="M175 158Q150 159 140 184 L123 247 Q116 272 136 288 L159 287 187 243Z" fill="url(#hoodie)" stroke="#a184b8" stroke-width="2" stroke-linejoin="round"/>
+<path d="M305 158Q330 159 340 184 L357 247 Q364 272 344 288 L321 287 293 243Z" fill="url(#hoodie)" stroke="#a184b8" stroke-width="2" stroke-linejoin="round"/>
+<path d="M140 256q-7 18 13 22m187-22q7 18-13 22" stroke="#b491c4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M204 151q-35-1-49 25l12 44-1 63q73 18 148 0l-1-63 12-44q-17-26-49-25Z" fill="url(#hoodie)" stroke="#9d80b1" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M170 271q70 12 140 0v13q-67 15-140 0Z" fill="#c7a4df" stroke="#ad8bc4" stroke-width="1.4"/>
+<path d="M190 257q10-16 24-16h52q13 0 24 16l-9 15h-82Z" fill="#cca9e5" stroke="#ac84c2" stroke-width="1.4"/>
+<path d="M208 242q-4 13-9 17m73-17q4 13 9 17" fill="none" stroke="#ab86be" stroke-width="2" stroke-linecap="round"/>
+<path d="M148 273q15-10 41-16l7 12-30 14q-14 6-24-2Z" fill="#d4b3ec" stroke="#aa88bf" stroke-width="1.6"/>
+<path d="M332 273q-15-10-41-16l-7 12 30 14q14 6 24-2Z" fill="#d4b3ec" stroke="#aa88bf" stroke-width="1.6"/>
+<!-- Neck, hood and head -->
+<path d="M216 125h48l5 31q-29 18-58 0Z" fill="url(#skin)" stroke="#b7949d" stroke-width="1.8"/>
+<path d="M197 151q3-17 17-23l7 20q19 14 39 0l7-20q14 6 17 23l-17 28-27 11-27-11Z" fill="#d9b9ef" stroke="#a181bb" stroke-width="1.8"/>
+<path d="M210 162q20 15 30 28m30-28q-20 15-30 28" stroke="#b28ac8" fill="none" stroke-width="2"/>
+<path d="M223 171v39m34-39v39" stroke="#f7edff" stroke-width="2.7" stroke-linecap="round"/><path d="M223 209v5m34-5v5" stroke="#9e76b8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M198 104q-18-7-16 9 1 11 14 13m86-22q18-7 16 9-1 11-14 13" fill="url(#skin)" stroke="#b58f9d" stroke-width="1.7"/>
+<path d="M195 89q1-37 45-39 46 2 46 39l-3 31q-5 31-43 34-38-3-43-34Z" fill="url(#skin)" stroke="#ac8796" stroke-width="1.9"/>
+<!-- Hair cap, flyaways and strands -->
+<path d="M192 104q-10-20-3-42 8-25 36-31 12-18 27-12l-2 8q27-8 43 13 19 25 5 62l-8 5-5-25q-16 9-38-6l-4 19q-22-8-33-23l-12 35Z" fill="url(#hair)" stroke="#65536c" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M201 57q10-17 34-19m13-8q22-3 35 14M207 70q12 12 29 17m24-23q17 13 28 11" fill="none" stroke="#a791a9" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<path d="M206 100q8-4 16 0m36 0q8-4 16 0" fill="none" stroke="#866678" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M210 111q4 4 9 0m42 0q4 4 9 0" fill="none" stroke="#574052" stroke-width="2.8" stroke-linecap="round"/>
+<ellipse cx="205" cy="121" rx="7" ry="3" fill="#d68b9d" opacity=".30"/><ellipse cx="275" cy="121" rx="7" ry="3" fill="#d68b9d" opacity=".30"/>
+<path d="M238 113q-2 8 1 8m-6 9q7 6 14 0" stroke="#b17e8d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<g transform="translate(246 219)" fill="none" stroke="#8c629f" stroke-width="1.4"><path d="M-7-1Q-10-8-3-8l3 4 3-4q7 0 4 7L0 6Z"/></g>
+</g>
+<!-- Measurement overlay -->
+<g id="measurement" class="measure-lines" font-family="system-ui, sans-serif" font-size="16" font-weight="700" stroke-linecap="round">
+<path id="verticalTape" d="M146 354V550" stroke="#a351af" stroke-width="1.8" stroke-dasharray="5 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<path id="verticalGuide" d="M147 354h31M147 550h31" stroke="#a351af" stroke-opacity=".5" stroke-width="1.1" stroke-dasharray="3 3"/>
+<rect id="lengthPill" x="65" y="439" width="72" height="30" rx="9" fill="#fff" stroke="#dac2e6"/>
+<text id="lengthTape" x="101" y="455" text-anchor="middle" fill="#82468e">62 см</text>
+<path id="cuffTape" d="M244 352Q275 344 310 352M244 352q34 12 66 0" fill="none" stroke="#a351af" stroke-width="1.7" stroke-dasharray="4 3"/>
+<path id="cuffTapeGuide" d="M310 352h20" fill="none" stroke="#a351af" stroke-width="1.3"/>
+<g id="cuffTapeLabel" transform="translate(0 352)"><rect x="330" y="-18" width="93" height="36" rx="10" fill="#fff" stroke="#dac2e6"/><text x="337" y="-3" fill="#795784" font-size="11">КРАЙ</text><text id="thighTape" x="337" y="12" fill="#82468e">50 см</text></g>
+<path d="M247 457q32-8 60 0m-60 0q32 11 60 0" fill="none" stroke="#a351af" stroke-width="1.7" stroke-dasharray="4 3"/>
+<path d="M307 457h23" stroke="#a351af" stroke-width="1.3"/>
+<rect x="330" y="439" width="93" height="36" rx="10" fill="#fff" stroke="#dac2e6"/>
+<text x="337" y="454" fill="#795784" font-size="11">ИКРА</text><text id="calfTape" x="337" y="469" fill="#82468e">34 см</text>
+<path d="M250 584h67" stroke="#a351af" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<rect x="322" y="558" width="95" height="36" rx="10" fill="#fff" stroke="#dac2e6"/>
+<text x="329" y="573" fill="#795784" font-size="11">СТОПА</text><text id="footTape" x="329" y="588" fill="#82468e">25 см</text>
+</g>
+<!-- Drag target and subtle cuff cue -->
+<g id="dragCue" class="drag-flag" transform="translate(0 354)">
+<path d="M310 0h17" stroke="#b381c6" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="329" y="-16" width="28" height="32" rx="13" fill="#fff" stroke="#d0b6e0" stroke-width="1.3"/>
+<path d="M343-8v16m-4-12 4-4 4 4m-8 8 4 4 4-4" fill="none" stroke="#a65db6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+</g>
+<rect id="cuffHit" class="cuff-hit" x="171" y="337" width="185" height="34" rx="8" fill="#ffffff00" stroke="transparent" tabindex="0" role="slider" aria-label="Высота чулков, перетащи манжету" aria-valuemin="20" aria-valuemax="80" aria-valuenow="62" aria-valuetext="62 сантиметра"/>
+</svg>
+</div>
+<div class="stage-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-4-4 4 4 4-4M8 7l4-4 4 4"/></svg>Потяни за верх чулков, чтобы изменить высоту</div>
+<div class="preview-foot"><div class="look"><div id="miniSwatch" class="mini-swatch"></div><div><div id="lookName" class="look-name">Лавандовое облако</div><div id="lookCaption" class="look-caption">Полосы у края</div></div></div><div id="lengthBadge" class="length-badge">62 см</div></div>
+</section>
+<section class="panel" aria-label="Параметры примерки">
+<div class="tabs" role="tablist" aria-label="Настройки"><button class="tab" id="styleTab" role="tab" aria-controls="stylePane" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 5-4 4 3 4-3 5 4-3 5-3-1v10H9V11l-3 1Z"/></svg>Образ</button><button class="tab" id="fitTab" role="tab" aria-controls="fitPane" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h18v10H3zM7 7v5m5-5v3m5-3v5"/></svg>Мерки и размер</button></div>
+<button type="button" id="jumpPreview" class="jump-preview" aria-label="Вернуться к примерке"><span class="mini-swatch" id="jumpSwatch"></span><span>К образу<small id="jumpLength">62 см</small></span></button>
+<div class="pane" id="stylePane" role="tabpanel" aria-labelledby="styleTab">
+<section class="section"><div class="section-head"><h3>Готовые образы</h3><small>Выбери настроение</small></div><div class="preset-grid" id="presetGrid"></div></section>
+<section class="section"><div class="section-head"><h3>Высота чулков</h3><small id="lengthType">Выше колена</small></div><div class="inline-choice"><button class="length-choice" data-length="32" aria-pressed="false">До икры</button><button class="length-choice" data-length="45" aria-pressed="false">До колена</button><button class="length-choice" data-length="62" aria-pressed="true">Выше колена</button></div><div class="range-row"><input type="range" id="height" min="20" max="80" value="62" aria-label="Высота от пятки, сантиметры"><output id="heightOut" for="height">62 см</output></div><div class="range-labels"><span>20 см</span><span>80 см</span></div></section>
+<section class="section"><div class="section-head"><h3>Цвета и ткань</h3><small>Своя комбинация</small></div><div class="color-rows"><div class="color-row"><div class="color-title">Основа</div><div id="basePalette" class="palette"></div></div><div class="color-row"><div class="color-title">Акцент</div><div id="accentPalette" class="palette"></div></div></div></section>
+<section class="section"><div class="section-head"><h3>Рисунок</h3><small>4 варианта</small></div><div class="pattern-grid"><button class="pattern" data-pattern="solid" aria-pressed="false"><span class="pat-chip"></span>Однотон</button><button class="pattern" data-pattern="top" aria-pressed="true"><span class="pat-chip pat-top"></span>У края</button><button class="pattern" data-pattern="stripes" aria-pressed="false"><span class="pat-chip pat-stripe"></span>Полосы</button><button class="pattern" data-pattern="stars" aria-pressed="false"><span class="pat-chip pat-star"></span>Звёзды</button></div><div id="densityRow" class="pattern-detail" hidden><label for="density">Ширина полос</label><input id="density" type="range" min="6" max="20" value="11"><output id="densityOut" for="density">11</output></div></section>
+<div class="fit-box"><h3>Подойдёт ли тебе?</h3><p>Перейди в <a href="#fitPane" id="openFit">мерки и размер</a>, чтобы сопоставить свои параметры с характеристиками выбранных чулков.</p></div>
+</div>
+<div class="pane" id="fitPane" role="tabpanel" aria-labelledby="fitTab" hidden>
+<section class="section"><div class="section-head"><h3>Твои мерки</h3><small>В сантиметрах</small></div><div class="fields">
+<div class="field"><label for="thigh">Обхват на уровне края</label><div class="number-wrap"><input type="number" inputmode="decimal" id="thigh" min="20" max="120" step=".5"><span class="unit">см</span></div></div>
+<div class="field"><label for="calf">Обхват икры</label><div class="number-wrap"><input type="number" inputmode="decimal" id="calf" min="15" max="90" step=".5"><span class="unit">см</span></div></div>
+<div class="field"><label for="heel">От пятки до края</label><div class="number-wrap"><input type="number" inputmode="decimal" id="heel" min="20" max="80" step="1"><span class="unit">см</span></div></div>
+<div class="field"><label for="foot">Длина стопы</label><div class="number-wrap"><input type="number" inputmode="decimal" id="foot" min="15" max="40" step=".5"><span class="unit">см</span></div></div>
+</div><p class="section-desc">Измеряй ногу мягкой лентой без натяжения. Обхват края — там, где должен заканчиваться чулок; обхват икры измеряй в её самой широкой части.</p></section>
+<section class="section"><div class="section-head"><h3>Размер изделия</h3><small>Параметры из карточки товара</small></div><div class="fields">
+<div class="field"><label for="productThigh">Макс. растяжение края</label><div class="number-wrap"><input type="number" inputmode="decimal" id="productThigh" min="20" max="150" step=".5"><span class="unit">см</span></div></div>
+<div class="field"><label for="productCalf">Макс. растяжение икры</label><div class="number-wrap"><input type="number" inputmode="decimal" id="productCalf" min="15" max="120" step=".5"><span class="unit">см</span></div></div>
+<div class="field"><label for="productLength">Доступная длина</label><div class="number-wrap"><input type="number" inputmode="decimal" id="productLength" min="20" max="100" step=".5"><span class="unit">см</span></div></div>
+<div class="field"><label for="productFoot">Макс. длина стопы</label><div class="number-wrap"><input type="number" inputmode="decimal" id="productFoot" min="15" max="45" step=".5"><span class="unit">см</span></div></div>
+</div><p class="caption">Начальные значения — демонстрационный пример. Замени их реальными данными производителя.</p>
+<div id="fitStatus" class="fit-status" role="status" aria-live="polite"><div id="fitIcon" class="fit-icon">✓</div><div><strong id="fitTitle">Запас по меркам есть</strong><p id="fitDescription">Сравнения с размерами изделия показаны ниже.</p></div></div>
+<div class="fit-list" id="fitList"></div>
+</section>
+<section class="section"><div class="section-head"><h3>Что искать в магазине</h3><small>Твой ориентир</small></div><div class="fit-box" style="margin-top:0"><p id="fitRecommendation"></p></div><p class="caption">Это ориентировочное сравнение, а не гарантия посадки. Растяжение в ширину может уменьшить длину, а носок может иметь собственный диапазон размеров. Проверь таблицу конкретного товара.</p><p class="caption"><a href="https://sockdreams.com/pages/measuring-yourself" target="_blank" rel="noopener noreferrer">Руководство по снятию мерок</a> · <a href="https://sockdreams.com/pages/sizing-tips" target="_blank" rel="noopener noreferrer">Советы по размерам</a></p></section>
+</div>
+</section>
+</div>
+<footer class="footer"><span>Сделано с нежностью · Femdot :3</span><span class="source">Мерки и образ остаются в браузере. Персонаж — иллюстрация, не точная модель тела.</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=(sel,root=document)=>[...root.querySelectorAll(sel)];
+const defaults={base:'#bf8cda',accent:'#f4e7fc',pattern:'top',height:62,density:11,preset:'lavender',thigh:50,calf:34,foot:25,productThigh:60,productCalf:42,productLength:68,productFoot:27,measure:false,tab:'style'};
+const presets=[
+ ['lavender','Лавандовое облако','#bf8cda','#f4e7fc','top','#f0e5fb'],
+ ['berry','Клубничное молоко','#e8a9c5','#fff0f6','stripes','#fce9f0'],
+ ['goth','Midnight','#504767','#ddd0ef','top','#ece5f4'],
+ ['sky','Голубой сон','#a8cbee','#f7faff','stripes','#e6f3fc'],
+ ['vanilla','Ваниль','#f8e6c5','#bb8a74','solid','#fff2df'],
+ ['star','Звёздная ночь','#8f80b9','#f9e2a8','stars','#ebe6fa']
+];
+const palette=['#bf8cda','#e8a9c5','#504767','#a8cbee','#f8e6c5','#fffafa','#7d9f8e'];
+const accents=['#f4e7fc','#fff0f6','#ddd0ef','#f7faff','#bb8a74','#4b405f','#f9e2a8'];
+const patterns={solid:'Однотонные',top:'Полосы у края',stripes:'Полосы по всей длине',stars:'Звёздный рисунок'};
+const ranges={height:[20,80],density:[6,20],thigh:[20,120],calf:[15,90],foot:[15,40],productThigh:[20,150],productCalf:[15,120],productLength:[20,100],productFoot:[15,45]};
+const fitKeys=['thigh','calf','foot','productThigh','productCalf','productLength','productFoot'];
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+const validColor=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
+const textNum=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n);
+function readState(){try{const raw=JSON.parse(localStorage.getItem('femdot-sock-v1')||'null');if(!raw||typeof raw!=='object')return {...defaults};const next={...defaults};for(const key of ['base','accent'])if(validColor(raw[key]))next[key]=raw[key].toLowerCase();for(const [key,[min,max]] of Object.entries(ranges)){const value=raw[key];if(typeof value==='number'&&Number.isFinite(value))next[key]=clamp(value,min,max)}if(Object.hasOwn(patterns,raw.pattern))next.pattern=raw.pattern;if(presets.some(p=>p[0]===raw.preset)||raw.preset==='custom')next.preset=raw.preset;next.measure=raw.measure===true;next.tab=raw.tab==='fit'?'fit':'style';return next}catch{return {...defaults}}}
+let state=readState(), toastTimeout;
+function persist(){try{localStorage.setItem('femdot-sock-v1',JSON.stringify(state))}catch{}}
+function notify(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function set(attr,id,value){$(id).setAttribute(attr,String(value))}
+function cuffY(){return 500-(state.height-20)*2.72}
+function fillPercent(input){input.style.setProperty('--fill',((Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min))*100)+'%')}
+function applyStyle(){
+ const y=cuffY(),h=581-y;
+ set('y','sockTopRect',y);set('height','sockTopRect',h);
+ set('fill','sockBase',state.base);set('fill','stripeBand',state.accent);set('fill','starColor1',state.accent);set('fill','starColor2',state.accent);
+ set('fill','topBand1',state.accent);set('fill','topBand2',state.accent);set('fill','cuffBand',state.base);set('y','cuffBand',y);
+ set('y','topBand1',y+13);set('y','topBand2',y+33);set('height','topBand1',Math.min(15,state.density));set('height','topBand2',Math.min(15,state.density));set('d','cuffSeam','M176 '+y+'h128');
+ set('height','sockPattern',state.density*2);set('height','stripeBand',state.density);
+ set('patternTransform','sockPattern','translate(0 '+y+')');
+ $('sockStripes').style.display=state.pattern==='stripes'?'inline':'none';$('sockStars').style.display=state.pattern==='stars'?'inline':'none';
+ $('topBand1').style.display=$('topBand2').style.display=state.pattern==='top'?'':'none';
+ set('transform','dragCue','translate(0 '+y+')');set('y','cuffHit',y-17);set('aria-valuenow','cuffHit',state.height);set('aria-valuetext','cuffHit',textNum(state.height)+' см');
+ $('height').value=state.height;fillPercent($('height'));$('heightOut').value=textNum(state.height)+' см';$('lengthBadge').textContent=textNum(state.height)+' см';
+ $('lengthType').textContent=state.height<39?'До икры':state.height<52?'До колена':'Выше колена';
+ all('.length-choice').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.length)===(state.height<39?32:state.height<52?45:62))));
+ all('.pattern').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pattern===state.pattern)));
+ $('densityRow').hidden=state.pattern!=='stripes'&&state.pattern!=='top';$('density').value=state.density;fillPercent($('density'));$('densityOut').value=state.density;
+ all('.preset').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===state.preset)));
+ const name=presets.find(x=>x[0]===state.preset)?.[1]||'Твой уникальный образ';
+ $('lookName').textContent=name;$('lookCaption').textContent=patterns[state.pattern];
+ const sw=$('miniSwatch');sw.style.background=state.pattern==='top'?'linear-gradient(0deg,'+state.base+' 0 58%,'+state.accent+' 58% 68%,'+state.base+' 68% 78%,'+state.accent+' 78% 88%,'+state.base+' 88%)':state.pattern==='stripes'?'repeating-linear-gradient(0deg,'+state.base+' 0 5px,'+state.accent+' 5px 10px)':state.pattern==='stars'?'radial-gradient(circle,'+state.accent+' 1.4px,transparent 2px) 0 0 / 9px 9px, '+state.base:state.base;
+ $('jumpSwatch').style.background=sw.style.background;$('jumpLength').textContent=textNum(state.height)+' см';
+ for(const key of ['base','accent']){all('[data-color-key="'+key+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===state[key])));$(key+'Custom').value=state[key]}
+ if(document.activeElement!==$('heel'))$('heel').value=state.height;
+ updateTape();updateFit();persist();
+}
+function updateTape(){const y=cuffY(),mid=(y+550)/2;set('d','verticalTape','M146 '+y+'V550');set('d','verticalGuide','M147 '+y+'h31M147 550h31');set('y','lengthPill',mid-15);set('y','lengthTape',mid+5);$('lengthTape').textContent=textNum(state.height)+' см';const points=[[337,248,300],[370,251,296],[400,251,290],[430,250,286],[457,251,286],[482,254,285],[500,257,284]];let lo=points[0],hi=points[1];for(let i=0;i<points.length-1;i++){if(y>=points[i][0]){lo=points[i];hi=points[i+1]}}const t=clamp((y-lo[0])/(hi[0]-lo[0]),0,1),a=lo[1]+(hi[1]-lo[1])*t,b=lo[2]+(hi[2]-lo[2])*t,c=(a+b)/2,labelY=Math.abs(y-457)<39?(y<=457?418:496):y;set('d','cuffTape','M'+a+' '+y+'Q'+c+' '+(y-7)+' '+b+' '+y+'M'+a+' '+y+'Q'+c+' '+(y+7)+' '+b+' '+y);set('d','cuffTapeGuide','M'+b+' '+y+' H318 L330 '+labelY);set('transform','cuffTapeLabel','translate(0 '+labelY+')');$('thighTape').textContent=textNum(state.thigh)+' см';$('calfTape').textContent=textNum(state.calf)+' см';$('footTape').textContent=textNum(state.foot)+' см'}
+function updateFit(){
+ const groups=[['Край чулка',state.productThigh-state.thigh],['Икра',state.productCalf-state.calf],['Длина',state.productLength-state.height],['Стопа',state.productFoot-state.foot]];
+ const bad=groups.filter(g=>g[1]<0), close=groups.filter(g=>g[1]>=0&&g[1]<2);
+ $('fitList').replaceChildren(...groups.map(([label,margin])=>{const li=document.createElement('div');li.className='fit-row'+(margin<0?' bad':'');const a=document.createElement('span');a.textContent=label;const b=document.createElement('span');b.textContent=(margin>=0?'+':'−')+textNum(Math.abs(margin))+' см';li.append(a,b);return li}));
+ $('fitStatus').classList.toggle('warn',bad.length>0||close.length>0);
+ $('fitIcon').textContent=bad.length||close.length?'!':'✓';
+ $('fitTitle').textContent=bad.length?'Изделие может не подойти':close.length?'Посадка на границе размера':'Указанные параметры совпадают';
+ $('fitDescription').textContent=bad.length?'Не хватает запаса: '+bad.map(x=>x[0].toLowerCase()).join(', ')+'. Лучше другой размер.':close.length?'Некоторые мерки близки к пределу растяжения. Проверь таблицу товара.':'По введённым значениям запаса достаточно. Проверь материал и реальную длину.';
+ $('fitRecommendation').textContent='Ищи чулки с обхватом края от '+textNum(state.thigh)+' см, икры от '+textNum(state.calf)+' см, длиной от '+textNum(state.height)+' см и подходящие для стопы '+textNum(state.foot)+' см.';
+}
+function paletteNode(key,colors){
+ const root=$(key+'Palette');for(const c of colors){const b=document.createElement('button');b.type='button';b.className='swatch';b.style.setProperty('--swatch-color',c);b.setAttribute('aria-label',(key==='base'?'Цвет основы: ':'Цвет акцента: ')+c);b.dataset.colorKey=key;b.dataset.color=c;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{state[key]=c;state.preset='custom';applyStyle()});root.append(b)}
+ const wrap=document.createElement('label');wrap.className='color-picker';wrap.title='Свой цвет';wrap.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+ const input=document.createElement('input');input.type='color';input.id=key+'Custom';input.setAttribute('aria-label',key==='base'?'Свой цвет основы':'Свой цвет акцента');input.addEventListener('input',()=>{state[key]=input.value;state.preset='custom';applyStyle()});wrap.append(input);root.append(wrap);
+}
+function initPresets(){
+ for(const [id,label,color,accent,pat,bg] of presets){const b=document.createElement('button');b.className='preset';b.type='button';b.dataset.preset=id;b.setAttribute('aria-pressed','false');const thumb=document.createElement('span');thumb.className='preset-thumb';thumb.style.background=bg;
+ const band=pat==='solid'?'':pat==='stars'?'<g fill="'+accent+'"><circle cx="19" cy="11" r="2"/><circle cx="24" cy="22" r="2"/><circle cx="19" cy="30" r="2"/></g>':pat==='top'?'<path d="M14 8h15M14 13h15" stroke="'+accent+'" stroke-width="3"/>':'<path d="M14 8h14M14 16h14M14 24h14M11 32h18" stroke="'+accent+'" stroke-width="3"/>';
+ thumb.innerHTML='<svg viewBox="0 0 40 44" aria-hidden="true"><defs><clipPath id="thumb-'+id+'"><path d="M14 3h15v31q0 6-6 7H9q-7-2-3-7l8-5Z"/></clipPath></defs><path d="M14 3h15v31q0 6-6 7H9q-7-2-3-7l8-5Z" fill="'+color+'" stroke="#7a6089" stroke-opacity=".3"/><g clip-path="url(#thumb-'+id+')">'+band+'</g><path d="M17 4v24" stroke="#fff" stroke-width="1.5" stroke-opacity=".32"/></svg>';
+ const t=document.createElement('span');t.textContent=label;b.append(thumb,t);b.addEventListener('click',()=>{Object.assign(state,{preset:id,base:color,accent,pattern:pat});applyStyle()});$('presetGrid').append(b)}
+}
+function toggleMeasure(value){state.measure=value;$('measureToggle').setAttribute('aria-pressed',String(value));$('measurement').classList.toggle('visible',value);$('dragCue').style.display=value?'none':'';persist()}
+function setTab(tab){state.tab=tab;$('styleTab').setAttribute('aria-selected',String(tab==='style'));$('fitTab').setAttribute('aria-selected',String(tab==='fit'));$('stylePane').hidden=tab!=='style';$('fitPane').hidden=tab!=='fit';if(tab==='fit')toggleMeasure(true);persist()}
+function heightChange(v){state.height=clamp(Math.round(v),20,80);applyStyle()}
+$('height').addEventListener('input',e=>heightChange(Number(e.target.value)));
+$('density').addEventListener('input',e=>{state.density=Number(e.target.value);state.preset='custom';applyStyle()});
+all('.length-choice').forEach(b=>b.addEventListener('click',()=>heightChange(Number(b.dataset.length))));
+all('.pattern').forEach(b=>b.addEventListener('click',()=>{state.pattern=b.dataset.pattern;state.preset='custom';applyStyle()}));
+$('measureToggle').addEventListener('click',()=>toggleMeasure(!state.measure));$('styleTab').addEventListener('click',()=>setTab('style'));$('fitTab').addEventListener('click',()=>setTab('fit'));
+$('openFit').addEventListener('click',e=>{e.preventDefault();setTab('fit');$('fitTab').focus({preventScroll:true});if(window.innerWidth<=720)$('fitTab').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+function fitInput(input,key){const [min,max]=ranges[key];const target=$(input);target.value=state[key];target.addEventListener('input',()=>{const v=target.valueAsNumber;if(Number.isFinite(v)&&v>=min&&v<=max){state[key]=Math.round(v*2)/2;updateTape();updateFit();persist();if(key==='height')applyStyle()}});target.addEventListener('change',()=>{const v=target.valueAsNumber;if(Number.isFinite(v))state[key]=Math.round(clamp(v,min,max)*(key==='height'?1:2))/(key==='height'?1:2);target.value=state[key];if(key==='height')applyStyle();else{updateTape();updateFit();persist()}});target.addEventListener('blur',()=>{target.value=state[key]})}
+fitKeys.forEach(k=>fitInput(k,k));fitInput('heel','height');
+let drag=null;
+function pointY(event){const svg=$('avatar'),p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(svg.getScreenCTM().inverse()).y}
+const cuff=$('cuffHit');cuff.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();drag={id:e.pointerId,y0:pointY(e),height0:state.height};cuff.setPointerCapture(e.pointerId)});
+cuff.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;heightChange(drag.height0+(drag.y0-pointY(e))/2.72)});
+const release=e=>{if(drag?.id===e.pointerId)drag=null};cuff.addEventListener('pointerup',release);cuff.addEventListener('pointercancel',release);cuff.addEventListener('lostpointercapture',release);cuff.addEventListener('keydown',e=>{if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','Home','End','PageUp','PageDown'].includes(e.key)){e.preventDefault();heightChange(e.key==='Home'?20:e.key==='End'?80:state.height+(e.key==='PageUp'?10:e.key==='PageDown'?-10:['ArrowUp','ArrowRight'].includes(e.key)?1:-1))}});
+$('reset').addEventListener('click',()=>{state={...defaults};fitKeys.forEach(k=>$(k).value=state[k]);$('heel').value=state.height;setTab('style');toggleMeasure(false);applyStyle();notify('Настройки сброшены')});
+$('save').addEventListener('click',async()=>{try{const svg=$('avatar').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','480');svg.setAttribute('height','620');svg.querySelector('#cuffHit')?.remove();svg.querySelector('#measurement')?.remove();svg.querySelector('#dragCue')?.remove();const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob);try{const image=new Image();image.src=url;await image.decode();const canvas=document.createElement('canvas');canvas.width=960;canvas.height=1240;const ctx=canvas.getContext('2d');const gradient=ctx.createLinearGradient(0,0,960,1240);gradient.addColorStop(0,'#fff8fc');gradient.addColorStop(1,'#efe2fc');ctx.fillStyle=gradient;ctx.fillRect(0,0,960,1240);ctx.drawImage(image,0,0,960,1240);const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!png)throw Error('canvas');const pngUrl=URL.createObjectURL(png);const a=document.createElement('a');a.href=pngUrl;a.download='Femdot-Sock-Studio.png';a.click();setTimeout(()=>URL.revokeObjectURL(pngUrl),1000);notify('Образ сохранён :3')}finally{URL.revokeObjectURL(url)}}catch{notify('Не удалось сохранить PNG. Попробуй ещё раз.')}});
+$('jumpPreview').addEventListener('click',()=>document.querySelector('.preview').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+initPresets();paletteNode('base',palette);paletteNode('accent',accents);const savedMeasure=state.measure;setTab(state.tab);toggleMeasure(savedMeasure);applyStyle();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7eefb">
+<title>Femdot Fashion Studio 3D</title>
+<meta name="description" content="Твоя виртуальная fashion-студия. Примеряй одежду, настраивай цвета и исследуй образ в 3D.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Femdot Fashion Studio">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M12 5.5h12v15.4l-5 3.7c-1.9 6.7-10.8 6.5-11.3.6-.2-2.8 1.6-4.1 4.3-5.3V5.5Z" fill="#fff" stroke="#8653a3" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9h12M12 13h12M12 17h12M18 24.5l-3-3" stroke="#ad84d0" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span><strong>Femdot Fashion Studio</strong><span class="wordmark-sub">Твоя маленькая 3D-студия</span></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="button ghost legacy" href="./legacy.html" id="legacyBtn" aria-label="2D-версия" title="Открыть прежнюю 2D-примерочную"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="m7 15 3-4 3 3 3-5 2 6"/></svg><span>2D-версия</span></a>
+      <button type="button" class="button ghost" id="resetBtn" aria-label="Сбросить настройки" title="Сбросить настройки"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9a8 8 0 1 1 1.4 9M4 4v6h6"/></svg><span>Сбросить</span></button>
+      <button type="button" class="button primary" id="saveBtn" aria-label="Сохранить образ" title="Сохранить образ"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>Сохранить образ</span></button>
+    </div>
+  </header>
+  <section class="intro">
+    <div><div class="eyebrow"><span></span> FASHION LAB / 3D EDITION</div><h1>Создай свой образ<span>.</span></h1><p>Настраивай одежду, исследуй её движение и рассматривай детали с любого ракурса.</p></div>
+    <div class="intro-note"><span class="sparkle" aria-hidden="true">✦</span><span>Твой образ — твои правила</span></div>
+  </section>
+  <main class="workspace">
+    <section class="studio-card" id="model" aria-label="Интерактивная 3D-примерочная">
+      <div class="studio-header"><div><div class="section-label">Виртуальная примерка</div><h2>3D-модель</h2></div><div class="studio-live"><span></span> В реальном времени</div></div>
+      <div class="view-tools" aria-label="Крупные планы">
+        <div class="control-caption">Камера</div><div id="cameraControls" class="segmented camera-segments"></div>
+      </div>
+      <div id="scene" class="scene" aria-label="Трёхмерная модель персонажа">
+        <div id="sceneLoader" class="scene-loader"><span class="loader-orbit"></span><strong>Готовим примерочную</strong><span>Загружаем 3D-модель</span></div>
+        <div class="scene-caption" aria-hidden="true"><span class="scene-brand">FEMDOT STUDIO</span><span id="compactGestureHint" class="compact-gesture-hint">Тяни ткань</span><span>360°</span></div>
+        <div id="sceneError" class="scene-error" hidden><strong>3D-модель недоступна</strong><p id="sceneErrorMessage">Не удалось загрузить 3D-графику в этом браузере.</p><a class="button ghost" href="./legacy.html">Открыть 2D-версию</a></div>
+      </div>
+      <div class="studio-controls">
+        <div class="row-control"><span class="control-caption">Ракурс</span><div id="viewControls" class="segmented view-segments"></div></div>
+        <div class="row-control mode-row"><span class="control-caption">Режим</span><div id="modeControls" class="segmented mode-segments"></div></div>
+      </div>
+      <div class="gesture-note"><svg viewBox="0 0 24 24" fill="none"><path d="M9 14V7a2 2 0 0 1 4 0v4l1-.5a2 2 0 0 1 2 0l.7.5a2 2 0 0 1 2.3 2v3a5 5 0 0 1-5 5h-2c-2 0-3.7-1.2-4.6-2.7L5 14a1.7 1.7 0 0 1 2.5-2.2L9 14Z"/></svg><span id="gestureHint">Возьмись за ткань и потяни, чтобы собрать складки. Тяни свободную область для вращения.</span></div>
+    </section>
+    <aside class="wardrobe-card" id="wardrobe" aria-label="Настройки одежды">
+      <div class="wardrobe-header"><div><div class="section-label">Мастерская</div><h2>Гардероб</h2></div><button type="button" class="jump-model" id="jumpModel">К модели <svg viewBox="0 0 24 24" fill="none"><path d="m7 14 5-5 5 5"/></svg></button></div>
+      <section class="preset-section" aria-label="Готовые образы"><div class="preset-heading"><strong>Готовые образы</strong><span>Весь комплект в одно касание</span></div><div class="preset-strip" id="presetControls" role="group" aria-label="Готовые комплекты одежды"></div></section>
+      <div id="categoryControls" class="category-tabs" role="tablist" aria-label="Категории"></div>
+      <div id="categoryPanel" class="category-panel" role="tabpanel"></div>
+      <div id="fitSummary" class="fit-summary"><div class="fit-main"><div id="fitBadge" class="fit-badge"><svg viewBox="0 0 24 24" fill="none"><path d="m6 12 4 4 8-8"/></svg></div><div><div class="fit-kicker">Условная посадка чулок</div><strong id="fitText">Комфортная</strong></div><span id="fitPercent" class="fit-percent">100%</span></div><div id="fitMeter" class="fit-meter" role="img" aria-label="Игровая шкала посадки"><span id="fitIndicator"></span></div><p id="fitDescription">Субъективный игровой индикатор, не измерение давления и не гарантия реальной посадки.</p></div>
+      <div class="wardrobe-footer"><span>Изменения сохраняются на этом устройстве.</span><button type="button" class="jump-model" id="jumpModelBottom">К модели ↑</button></div>
+    </aside>
+  </main>
+  <footer class="page-footer"><div><span class="foot-mark">✦</span> Femdot Studio <span class="footer-muted">· Версия 2.1 · 3D-примерочная</span></div><div>Игровая визуализация ткани. <a href="./legacy.html">Прежняя 2D-версия</a></div></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
